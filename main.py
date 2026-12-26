@@ -18,9 +18,11 @@ ENTRY = "I'm at 12%, downsizing from 100. The charger kept the house."
 
 def main() -> None:
     """Write the battery's excuse to /output/entry.txt."""
-    # Guard the gate locally: one line, 1-140 UTF-8 characters.
+    # Guard the gate locally: one line, 1-140 UTF-8 characters, and
+    # the 12 percent reading up front so the excuse stays on-subject.
     assert 1 <= len(ENTRY) <= 140
     assert "\n" not in ENTRY
+    assert "12%" in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
         handle.write(ENTRY + "\n")
